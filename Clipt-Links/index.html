@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff" id="themeColorMeta">
+    <title>Clipt</title>
+
+    <link rel="icon" type="image/png"
+        href="https://raw.githubusercontent.com/andreadevita99/Andrea-De-Vita/main/Projects/Clipt/favicon.png">
+    <link rel="apple-touch-icon"
+        href="https://raw.githubusercontent.com/andreadevita99/Andrea-De-Vita/main/Projects/Clipt/favicon.png">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        .apple-card,
+        .link-item,
+        .social-icon,
+        .avatar,
+        .profile-name,
+        .profile-bio,
+        .link-icon,
+        .link-text,
+        .link-chevron {
+            transition: background-color 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        body {
+            background: #f5f5f7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.4;
+            color: #1c1c1e;
+            padding: 1.5rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode {
+            background: #000000;
+            color: #ececec;
+        }
+
+        body.dark-mode .apple-card {
+            background: rgba(28, 28, 30, 0.96);
+            border-color: rgba(80, 80, 85, 0.5);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark-mode .profile-name {
+            background: linear-gradient(135deg, #f5f5f7 0%, #e5e5ea 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        body.dark-mode .profile-bio {
+            color: #aaaab3;
+        }
+
+        .social-icon {
+            background: #f2f2f5;
+            color: #1c1c1e;
+            border: 1px solid rgba(0, 0, 0, 0.12) !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            position: relative;
+        }
+
+        .social-icon:hover {
+            background: #e5e5ea;
+            border-color: rgba(0, 0, 0, 0.2) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .social-icon {
+            background: #2c2c2e;
+            color: #e5e5ea;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        }
+
+        body.dark-mode .social-icon:hover {
+            background: #3a3a3c;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .link-item {
+            background: #f9f9fb;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            color: #1c1c1e;
+        }
+
+        .link-item:hover {
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.18) !important;
+            transform: scale(1.01) translateY(-2px);
+        }
+
+        body.dark-mode .link-item {
+            background: #2c2c2e;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .link-item:hover {
+            background: #3a3a3c;
+            border-color: rgba(255, 255, 255, 0.5) !important;
+            transform: scale(1.01) translateY(-2px);
+        }
+
+        body.dark-mode .link-text {
+            color: #ffffff !important;
+        }
+
+        body.dark-mode .link-chevron {
+            color: #8e8e93;
+        }
+
+        body.dark-mode .link-icon {
+            color: #0a84ff;
+        }
+
+        .apple-card {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 44px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05), 0 4px 8px rgba(0, 0, 0, 0.02);
+            padding: 2rem 1.8rem;
+            border: 0.5px solid rgba(224, 224, 230, 0.6);
+            position: relative;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 1rem;
+            }
+
+            .apple-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background: #e5e5ea;
+            border-radius: 40px;
+            padding: 4px;
+            cursor: pointer;
+            user-select: none;
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+            transition: background 0.2s ease;
+            width: 88px;
+            height: 44px;
+        }
+
+        body.dark-mode .theme-switch {
+            background: #3a3a3c;
+        }
+
+        .switch-icons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .switch-icons i.fa-sun {
+            color: #FF9F0A !important;
+            text-shadow: 0 0 2px rgba(255, 159, 10, 0.4);
+        }
+
+        .switch-icons i.fa-moon {
+            color: #0A84FF !important;
+            text-shadow: 0 0 2px rgba(10, 132, 255, 0.3);
+        }
+
+        .switch-thumb {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 36px;
+            height: 36px;
+            background-color: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 2;
+        }
+
+        body.dark-mode .switch-thumb {
+            transform: translateX(44px);
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .avatar {
+            width: 108px;
+            height: 108px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #e9e9ef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        body.dark-mode .avatar {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #d9d9e3;
+            color: #3a3a3e;
+            font-style: italic;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 0 0.5rem;
+        }
+
+        body.dark-mode .avatar-placeholder {
+            background: #2c2c2e;
+            color: #e5e5ea;
+        }
+
+        .profile-name {
+            font-size: 1.85rem;
+            font-weight: 620;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-bio {
+            font-size: 1rem;
+            color: #6c6c70;
+            max-width: 340px;
+            margin: 0 auto;
+            line-height: 1.4;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.6rem 0 1.8rem 0;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 30px;
+            font-size: 1.6rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 1.2rem 0 0rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.4rem;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .link-icon {
+            width: 32px;
+            text-align: center;
+            font-size: 1.35rem;
+            color: #007aff;
+        }
+
+        .link-text {
+            flex: 1;
+            font-size: 1rem;
+            letter-spacing: -0.2px;
+        }
+
+        .link-chevron {
+            font-size: 0.85rem;
+            transition: transform 0.1s ease;
+        }
+
+        .link-item:hover .link-chevron {
+            transform: translateX(4px);
+            color: #007aff;
+        }
+
+        @media (max-width: 480px) {
+            .link-item {
+                padding: 0.85rem 1.2rem;
+            }
+
+            .social-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+
+            .profile-name {
+                font-size: 1.65rem;
+            }
+
+            .theme-switch {
+                width: 78px;
+                height: 38px;
+            }
+
+            .switch-thumb {
+                width: 30px;
+                height: 30px;
+            }
+
+            body.dark-mode .switch-thumb {
+                transform: translateX(40px);
+            }
+
+            .avatar {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="apple-card">
+        <div class="card-header">
+            <div class="theme-switch" id="themeToggle" role="switch"
+                aria-label="Light/Dark mode" tabindex="0">
+                <div class="switch-thumb"></div>
+                <div class="switch-icons">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" id="profileAvatar">
+                <div class="avatar-placeholder" id="avatarPlaceholder">your
+                    photo here</div>
+                <img id="avatarImage" src="" alt="Profile Photo"
+                    style="display: none;">
+            </div>
+
+            <div id="profileTextContainer">
+                <h1 class="profile-name" id="profileName">“Your name surname
+                    here”</h1>
+                <div class="profile-bio" id="profileBio">“your bio here”</div>
+            </div>
+        </div>
+
+        <div id="socialLinksContainer" class="social-row"></div>
+        <div id="mainLinksContainer" class="links-list"></div>
+    </div>
+
+    <script>
+        // ----------------------------------------------
+        // DEFAULT DATA CONFIGURATION
+        // ----------------------------------------------
+        // v4: added phone call button
+        const STORAGE_KEY = 'cliptProfileData_v4';
+        const THEME_KEY = 'appleLinktreeTheme';
+
+        const defaultUserConfig = {
+            avatar: "https://raw.githubusercontent.com/andreadevita99/Miscellaneous-Resources/main/MemojiTech.png",
+            name: "Andrea De Vita",
+            bio: "Web Developer & Consulente IT",
+            socials: [
+                { name: "LinkedIn", url: "https://www.linkedin.com/in/andrea-devita/", icon: "fab fa-linkedin-in" },
+                { name: "GitHub", url: "https://github.com/andreadevita99", icon: "fab fa-github" },
+                { name: "Email", url: "mailto:info.devita.andrea@gmail.com", icon: "fas fa-envelope" },
+                { name: "Telefono", url: "tel:+393311327315", icon: "fas fa-phone" },
+                { name: "WhatsApp", url: "https://wa.me/message/3UEUYJZ5WTAYI1", icon: "fab fa-whatsapp" },
+                { name: "Instagram", url: "https://www.instagram.com/andreadevita99/", icon: "fab fa-instagram" },
+                { name: "Strava", url: "https://www.strava.com/athletes/88713157?num_entries=10", icon: "fab fa-strava" }
+            ],
+            mainLinks: [
+                { title: "Sito web - Portfolio personale", url: "https://andreadevita.codes/", icon: "fas fa-globe" },
+                { title: "Chiamami", url: "tel:+393311327315", icon: "fas fa-phone" },
+                { title: "LinkedIn", url: "https://www.linkedin.com/in/andrea-devita/", icon: "fab fa-linkedin-in" },
+                { title: "GitHub", url: "https://github.com/andreadevita99", icon: "fab fa-github" },
+                { title: "E-mail", url: "mailto:info.devita.andrea@gmail.com", icon: "fas fa-envelope" },
+                { title: "WhatsApp", url: "https://wa.me/message/3UEUYJZ5WTAYI1", icon: "fab fa-whatsapp" },
+                { title: "Instagram", url: "https://www.instagram.com/andreadevita99/", icon: "fab fa-instagram" },
+                { title: "Strava", url: "https://www.strava.com/athletes/88713157?num_entries=10", icon: "fab fa-strava" }
+            ]
+        };
+
+        let userConfig = loadConfig();
+
+        function loadConfig() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed &&
+                        Array.isArray(parsed.socials) &&
+                        Array.isArray(parsed.mainLinks)) {
+                        console.log('[Clipt] Config caricata da localStorage');
+                        return parsed;
+                    } else {
+                        console.warn('[Clipt] Dati in localStorage non validi, uso default');
+                    }
+                }
+            } catch (e) {
+                console.warn("Errore lettura localStorage:", e);
+            }
+            console.log('[Clipt] Uso configurazione di default');
+            return JSON.parse(JSON.stringify(defaultUserConfig));
+        }
+
+        // --- DARK MODE TOGGLE ---
+        const themeSwitch = document.getElementById('themeToggle');
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+            }
+            localStorage.setItem(THEME_KEY, theme);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+        }
+
+        themeSwitch.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+        });
+
+        themeSwitch.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
+            }
+        });
+
+        // --- AVATAR RENDER ---
+        function renderAvatar() {
+            const img = document.getElementById('avatarImage');
+            const placeholder = document.getElementById('avatarPlaceholder');
+            if (userConfig.avatar) {
+                img.src = userConfig.avatar;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                placeholder.style.display = 'flex';
+            }
+        }
+
+        // --- PROFILE TEXT RENDER ---
+        function renderProfileText() {
+            const container = document.getElementById('profileTextContainer');
+            container.innerHTML = '';
+
+            const h1 = document.createElement('h1');
+            h1.className = 'profile-name';
+            h1.textContent = userConfig.name || 'Senza nome';
+
+            const bio = document.createElement('div');
+            bio.className = 'profile-bio';
+            bio.textContent = userConfig.bio || '';
+
+            container.appendChild(h1);
+            container.appendChild(bio);
+        }
+
+        // Helper: verifica se un URL è un link "speciale" (mailto:, tel:)
+        function isSpecialLink(url) {
+            const u = (url || '').toLowerCase();
+            return u.startsWith('mailto:') || u.startsWith('tel:') || u.startsWith('sms:');
+        }
+
+        // --- SOCIALS RENDER ---
+        function renderSocials() {
+            const container = document.getElementById('socialLinksContainer');
+            container.innerHTML = '';
+            container.style.display = 'flex';
+
+            if (!userConfig.socials || userConfig.socials.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            userConfig.socials.forEach((social) => {
+                const a = document.createElement('a');
+                a.href = social.url || '#';
+                if (!isSpecialLink(social.url)) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+                a.className = 'social-icon';
+                a.setAttribute('aria-label', social.name);
+                a.innerHTML = `<i class="${social.icon}"></i>`;
+                container.appendChild(a);
+            });
+        }
+
+        // --- MAIN LINKS RENDER ---
+        function renderMainLinks() {
+            const container = document.getElementById('mainLinksContainer');
+            container.innerHTML = '';
+
+            if (userConfig.mainLinks && userConfig.mainLinks.length) {
+                userConfig.mainLinks.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.url || '#';
+                    if (!link.url || link.url === '#') {
+                        a.addEventListener('click', (e) => e.preventDefault());
+                    } else if (!isSpecialLink(link.url)) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+                    a.className = 'link-item';
+                    a.innerHTML = `
+                        <div class="link-icon"><i class="${link.icon}"></i></div>
+                        <span class="link-text">${escapeHtml(link.title)}</span>
+                        <div class="link-chevron"><i class="fas fa-chevron-right"></i></div>
+                    `;
+                    container.appendChild(a);
+                });
+            } else {
+                container.innerHTML = `<div class="link-item" style="justify-content:center; opacity:0.7; cursor:default;"><span><i class="fas fa-link"></i> Nessun link configurato</span></div>`;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderAll() {
+            console.log('[Clipt] Render:', {
+                avatar: userConfig.avatar,
+                socials: userConfig.socials?.length || 0,
+                mainLinks: userConfig.mainLinks?.length || 0
+            });
+            renderAvatar();
+            renderProfileText();
+            renderSocials();
+            renderMainLinks();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+            renderAll();
+        });
+    </script>
+
+</body>
+
+</html>
